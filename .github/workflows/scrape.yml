@@ -1,0 +1,36 @@
+name: Daily Filament Scraper
+
+on:
+  schedule:
+    # Her sabah 09:00'da çalışır (UTC+3 ayarı gerekebilir)
+    - cron: '0 6 * * *' 
+  workflow_dispatch: # Manuel çalıştırmak için buton ekler
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+
+      - name: Run Scraper
+        run: python main.py # Senin ana çalıştırma dosyanın adı
+
+      - name: Commit and Push Changes
+        run: |
+          git config --global user.name "GitHub Action"
+          git config --global user.email "action@github.com"
+          git add filament_takip.db
+          git commit -m "Auto-update prices: $(date)" || echo "No changes to commit"
+          git push
