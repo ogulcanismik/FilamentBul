@@ -25,7 +25,7 @@ jobs:
           playwright install chromium
 
       - name: Run Scraper
-        run: python scripts/main.py # Senin ana çalıştırma dosyanın adı
+        run: python main.py # Senin ana çalıştırma dosyanın adı
 
       - name: Commit and Push Changes
         run: |
