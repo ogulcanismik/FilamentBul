@@ -1,0 +1,10 @@
+# Python geçici dosyaları
+__pycache__/
+*.py[cod]
+
+# Sanal ortam
+venv/
+env/
+
+# Playwright ve tarayıcı kalıntıları
+.playwright/
