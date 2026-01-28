@@ -27,7 +27,7 @@ class FilamentMarketimScraper(BaseScraper):
 
         name_tag = "a.c-p-i-link > div.title"
         price_tag = "div.prices > div.sale-price"
-        
+
         try:
             page.wait_for_selector(price_tag, timeout=5000)
         except PlaywrightTimeoutError:

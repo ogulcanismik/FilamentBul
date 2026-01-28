@@ -32,12 +32,15 @@ class BaseScraper:
     def parse(self, page):
         raise NotImplementedError("Her site kendi parse metodunu yazmalı!")
 
+    def tr_lower(self, text):
+        translation_table = str.maketrans("İIŞĞÜÖÇ", "iışğüöç")
+        return text.translate(translation_table).lower()
+
     def normalize_color_name(self, raw_name):
-        text = raw_name.lower()
+        text = self.tr_lower(raw_name.strip())
         
         for standard_color, variations in COLOR_MAP.items():
-            # Her bir varyasyonu (blue, mavi vb.) metinde ara
-            if any(v in text for v in variations):
+            if any(v.lower() == text for v in variations):
                 return standard_color
 
         fallback_color = next((color for color in COLORS if color in text), "Undefined")
