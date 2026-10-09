@@ -2,32 +2,32 @@ name: Daily Filament Scraper
 
 on:
   schedule:
-    # Her sabah 09:00'da çalışır (UTC+3 ayarı gerekebilir)
-    - cron: '0 6 * * *' 
-  workflow_dispatch: # Manuel çalıştırmak için buton ekler
+    # 06:00 UTC = 09:00 Europe/Istanbul
+    - cron: "0 6 * * *"
+  workflow_dispatch:
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    
+
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: "3.10"
 
-      - name: Install Dependencies
+      - name: Install dependencies
         run: |
           pip install -r requirements.txt
           playwright install chromium
 
-      - name: Run Scraper
-        run: python main.py # Senin ana çalıştırma dosyanın adı
+      - name: Run scraper
+        run: python main.py
 
-      - name: Commit and Push Changes
+      - name: Commit and push changes
         run: |
           git config --global user.name "GitHub Action"
           git config --global user.email "action@github.com"

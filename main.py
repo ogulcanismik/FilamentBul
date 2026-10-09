@@ -1,17 +1,18 @@
-import filamentmarketim_scraper
-import robo90_scraper
-import teknomarket_scraper
+import logging
 
-def scrape(scraper, site_name):
-    names, prices = scraper.run_scraper()
-    scraper.db_kaydet(names, prices, site_name, scraper.url) 
+from database import init_db, save_prices
+from scraper import SITES, scrape_site
+
+logger = logging.getLogger(__name__)
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    init_db()
+    for site in SITES:
+        logger.info("Scraping %s", site.name)
+        save_prices(scrape_site(site), site.name, site.url)
+
 
 if __name__ == "__main__":
-    filamentmarketim = filamentmarketim_scraper.FilamentMarketimScraper()
-    scrape(filamentmarketim, "filamentmarketim")
-
-    robo90 = robo90_scraper.Robo90Scraper()
-    scrape(robo90, "robo90")
-
-    teknomarket = teknomarket_scraper.TeknoMarketScraper()
-    scrape(teknomarket, "teknomarket")
+    main()

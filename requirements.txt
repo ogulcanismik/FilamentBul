@@ -1,5 +1,4 @@
 playwright
-pytest-playwright
 pandas
-thefuzz
-# Varsa diğer kütüphanelerin
+streamlit
+plotly
